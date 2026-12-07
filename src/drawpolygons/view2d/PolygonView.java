@@ -2,7 +2,6 @@ package drawpolygons.view2d;
 
 import drawpolygons.polygonModel.PolygonModel;
 import drawpolygons.polygonModel.adapter.Polygon;
-import drawpolygons.polygonModel.adapter.PolygonFactory;
 
 import javax.swing.*;
 import java.awt.*;

@@ -1,5 +1,6 @@
 package drawpolygons.polygonModel;
 
+import drawpolygons.polygonModel.adapter.IPolygonFactory;
 import drawpolygons.polygonModel.adapter.Polygon;
 import drawpolygons.polygonModel.adapter.PolygonFactory;
 
@@ -13,13 +14,15 @@ public class PolygonModel implements Iterable<Polygon> {
     private ArrayList<Polygon> polygons;
     private boolean direction = true;
     private int ticker = 0;
+    private IPolygonFactory factory;
 
     public PolygonModel() {
+        factory = new PolygonFactory();
         polygons = new ArrayList<>(10);
         // Should the initial three polygons really be hard-coded in the constructor like this?
-        polygons.add(PolygonFactory.createSquare(50,50));
-        polygons.add(PolygonFactory.createTriangle(100,100));
-        polygons.add(PolygonFactory.createRectangle(50,150));
+        polygons.add(factory.createSquare(50,50));
+        polygons.add(factory.createTriangle(100,100));
+        polygons.add(factory.createRectangle(50,150));
     }
 
     @Override
@@ -40,6 +43,6 @@ public class PolygonModel implements Iterable<Polygon> {
     }
 
     public void addPolygon(int x, int y) {
-        polygons.add(PolygonFactory.createSquare(x,y));
+        polygons.add(factory.createSquare(x,y));
     }
 }

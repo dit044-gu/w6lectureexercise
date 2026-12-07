@@ -24,7 +24,7 @@ public class DrawPolygons extends JComponent {
 
         /*
            Does the clock really belong in the application?
-           Moving it to the application might be better.
+           Moving it to the model might be better.
          */
         Timer timer = new Timer(500, e -> {
             model.update();
