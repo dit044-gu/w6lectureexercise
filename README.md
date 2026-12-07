@@ -27,6 +27,8 @@ This involves many steps and involves many moving parts, so don't worry if you d
 6. Remove `paint()` from the `adapter.Polygon` interface. This will lead to a problem in `PolygonView`, since we now no longer know that polygons have a `paint()` method. We'll work around this for now by replacing `currentPolygon.paint(g)` with `((DrawablePolygon)currentPolygon).paint(g)`.
 7. Finally, remove all other traces of `paint()` from the `polygonModel` subpackages. If everything went well in the steps above
 
+### Bonus tasks
+
 We're done now! If you managed all that, here are some prompts for further things to do or think about:
 
 8. Is it safe for `getCorners()` to return the list of points as it does? Or do we need defensive copying?
