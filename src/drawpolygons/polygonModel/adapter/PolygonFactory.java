@@ -13,3 +13,5 @@ public class PolygonFactory implements IPolygonFactory {
     @Override
     public Polygon createSquare(int x, int y) { return new PolygonWrapper(new Rectangle(x,y,2,2)); }
 }
+
+// Exercise until 16:40 :)
