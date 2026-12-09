@@ -39,7 +39,4 @@ public abstract class Shape extends JComponent {
     public void rotate(double angle) {
         this.rotation = rotation + angle;
     }
-
-    public abstract void paint(Graphics g);
-
 }

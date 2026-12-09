@@ -3,6 +3,7 @@ package drawpolygons;
 import drawpolygons.controller.PolygonMouseController;
 import drawpolygons.polygonModel.PolygonModel;
 import drawpolygons.polygonModel.adapter.*;
+import drawpolygons.view2d.DrawablePolygonFactory;
 import drawpolygons.view2d.PolygonView;
 
 import javax.swing.*;
@@ -12,7 +13,7 @@ import javax.swing.Timer;
 public class DrawPolygons extends JComponent {
     static void main() {
         JFrame frame = new JFrame();
-        PolygonModel model = new PolygonModel();
+        PolygonModel model = new PolygonModel(new DrawablePolygonFactory());
         PolygonView view = new PolygonView(model);
         PolygonMouseController controller = new PolygonMouseController(model, view);
         view.addMouseListener(controller);

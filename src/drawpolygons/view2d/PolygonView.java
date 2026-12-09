@@ -17,7 +17,7 @@ public class PolygonView extends JComponent {
     @Override
     public void paint(Graphics g) {
         for (Polygon currentPolygon : model) {
-            currentPolygon.paint(g);
+            ((DrawablePolygon)currentPolygon).paint(g);
         }
     }
 }

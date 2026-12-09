@@ -1,6 +1,7 @@
 package drawpolygons.polygonModel.adapter;
 
 import java.awt.*;
+import java.util.List;
 
 /**
  * The purpose of this class is to present an object of type
@@ -13,11 +14,6 @@ import java.awt.*;
 
     PolygonWrapper(drawpolygons.polygonModel.shapes.Polygon toBeWrapped) {
         this.wrappedPolygon = toBeWrapped;
-    }
-
-    @Override
-    public void paint(Graphics g) {
-        wrappedPolygon.paint(g);
     }
 
     /* This is where the magic happens */
@@ -35,5 +31,10 @@ import java.awt.*;
     @Override
     public int getCenterY() {
         return wrappedPolygon.getCenterPoint().y;
+    }
+
+    @Override
+    public List<Point> getCorners() {
+        return wrappedPolygon.getCorners();
     }
 }

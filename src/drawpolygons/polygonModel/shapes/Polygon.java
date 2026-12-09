@@ -8,22 +8,9 @@ public abstract class Polygon extends Shape {
 
     protected Polygon(int x, int y) { super(x,y); }
 
-    public void paint(Graphics g) {
-        List<Point> corners = getCorners();
-        // first and last point should be the same
-        corners.add(corners.get(0));
-        Point from = null;
-        for (Point to : corners) {
-            if (from != null) {
-                g.drawLine(from.x, from.y, to.x, to.y);
-            }
-            from = to;
-        }
-    }
-
     protected abstract Point[] getOffsets();
 
-    private List<Point> getCorners() {
+    public List<Point> getCorners() {
         // Find the data for this particular polygon
         Point center = getCenterPoint();
         Point[] offsets = getOffsets();

@@ -14,10 +14,10 @@ public class PolygonModel implements Iterable<Polygon> {
     private ArrayList<Polygon> polygons;
     private boolean direction = true;
     private int ticker = 0;
-    private IPolygonFactory factory;
+    private IPolygonFactory factory; // bridge :)
 
-    public PolygonModel() {
-        factory = new PolygonFactory();
+    public PolygonModel(IPolygonFactory factory) {
+        this.factory = factory;
         polygons = new ArrayList<>(10);
         // Should the initial three polygons really be hard-coded in the constructor like this?
         polygons.add(factory.createSquare(50,50));
